@@ -34,8 +34,10 @@ function display_menu() {
 while(true)
 do
   if [ "$FIRST_LOGIN" -eq 0 ]; then
-    FIRST_LOGIN=1
+    clear
+    STARTING_LINE=10
     display_menu
+    FIRST_LOGIN=1
   fi
 
   move_down 2 6; read -p "Enter option: " option
@@ -43,7 +45,7 @@ do
   case "$option" in
     1) choice=1 ;;
     2) ./feature-1.sh ;;
-    3) choice=3 ;;
+    3) ./feature-2.sh; FIRST_LOGIN=0 ;;
     4) choice=4 ;;
     5) choice=5 ;;
     6) choice=6 ;;
