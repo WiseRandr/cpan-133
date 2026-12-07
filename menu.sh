@@ -1,6 +1,10 @@
 #!/bin/bash
 
 # Feature 1: Interactive Menu By Wise
+chmod a+rx feature-1.sh feature-2.sh
+
+tput smcup
+trap 'tput rmcup' EXIT
 
 source common.sh
 
@@ -34,19 +38,19 @@ do
     display_menu
   fi
 
-  move_down 2 6; read -p "Enter your choice: " choice
+  move_down 2 6; read -p "Enter option: " option
 
-  if [ "$choice" -eq 1 ]; then
-    move_down 1; echo "You selected: Add a new task"
-  elif [ "$choice" -eq 2 ]; then
-    ./feature-2.sh
-  elif [ "$choice" == "h" ] || [ "$choice" == "H" ]; then
-   display_menu
-  elif [ "$choice" -eq 0  ] || [ "$choice" == "q" ] || [ "$choice" == "Q" ]; then
-    move_down 2; echo "Exiting the application. Goodbye!"
-    move_down 3; echo
-    exit 0
-  else
-    move_down 1; echo "Invalid choice. Please try again."
-  fi
+  case "$option" in
+    1) choice=1 ;;
+    2) ./feature-1.sh ;;
+    3) choice=3 ;;
+    4) choice=4 ;;
+    5) choice=5 ;;
+    6) choice=6 ;;
+    h|H) FIRST_LOGIN=0 ;;
+    0|q|Q) exit 0;;
+    *) FIRST_LOGIN=0 ;; # Invalid option goes back to the menu
+  esac
 done
+
+clear
