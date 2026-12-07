@@ -1,0 +1,5 @@
+1|Finish Linux lab|Complete shell scripting exercises|High|To-do
+2|Review project code|Check functions and fix bugs|High|In-progress
+3|Write documentation|Explain how to use the task manager|Medium|To-do
+4|Test priority filter|Verify tasks display by priority|Medium|Completed
+5|Organize project files|Remove unused files and add comments|Low|To-do
