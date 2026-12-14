@@ -6,7 +6,8 @@ ask_priority(){
     priority=""
     while true; do
         read -p "Priority (High, Medium, Low): " p
-        case "${p,,}" in
+        # lowercase the answer with tr (${p,,} needs bash 4; the server has bash 3.2)
+        case "$(echo "$p" | tr '[:upper:]' '[:lower:]')" in
         "high") priority="High"; break;;
         "medium") priority="Medium"; break;;
         "low") priority="Low"; break;;
