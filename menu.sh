@@ -6,7 +6,26 @@ chmod a+rx feature-1.sh feature-2.sh
 tput smcup
 trap 'tput rmcup' EXIT
 
-source common.sh
+source common.sh      # move_down, render_list, render_header_split
+source userInput.sh   # creates todo.txt if missing; create_task, ask_* helpers
+source editTask.sh    # edit_task, complete_task
+source deleteTask.sh  # delete_task
+
+# Run one task operation on a clean screen, then wait before returning to the menu.
+# Pass "list" first to show the current tasks so the user can see the IDs.
+function run_action() {
+  if [ "$1" = "list" ]; then
+    shift
+    ./feature-1.sh
+    echo
+  else
+    clear
+  fi
+  "$@"
+  echo
+  read -r -p "Press Enter to return to the menu..." _
+  FIRST_LOGIN=0
+}
 
 # Display the interactive menu
 function display_menu() {
@@ -43,12 +62,12 @@ do
   move_down 2 6; read -p "Enter option: " option
 
   case "$option" in
-    1) choice=1 ;;
+    1) run_action create_task ;;
     2) ./feature-1.sh ;;
     3) ./feature-2.sh; FIRST_LOGIN=0 ;;
-    4) choice=4 ;;
-    5) choice=5 ;;
-    6) choice=6 ;;
+    4) run_action list edit_task ;;
+    5) run_action list delete_task ;;
+    6) run_action list complete_task ;;
     h|H) FIRST_LOGIN=0 ;;
     0|q|Q) exit 0;;
     *) FIRST_LOGIN=0 ;; # Invalid option goes back to the menu
