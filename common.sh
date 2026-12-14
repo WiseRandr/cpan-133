@@ -10,7 +10,7 @@ function move_down() {
 }
 
 function render_list() {
-  printf "%-5s %-20s %-35s %-10s %s\n" "$1" "$2" "$3" "$4" "$5"
+  printf "%-5s %-25s %-40s %-10s %s\n" "$1" "$2" "$3" "$4" "$5"
 }
 
 function render_header_split() {
