@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Feature 1: Interactive Menu By Wise
-chmod a+rx feature-1.sh feature-2.sh
+chmod a+rx feature-1.sh feature-2.sh common.sh userInput.sh editTask.sh deleteTask.sh
 
 tput smcup
 trap 'tput rmcup' EXIT

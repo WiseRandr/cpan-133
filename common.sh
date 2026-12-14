@@ -1,5 +1,5 @@
-STARTING_LINE=10
-LEFT_MARGIN=0
+STARTING_LINE=0
+LEFT_MARGIN=5
 FIRST_LOGIN=0
 
 # Dynamically move the cursor down by a specified number of lines
