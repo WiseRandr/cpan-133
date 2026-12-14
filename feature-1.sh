@@ -1,6 +1,6 @@
 # Feature 1: Interactive Menu By Wise
 
-clear
+tput clear
 
 source common.sh
 

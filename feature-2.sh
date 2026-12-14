@@ -1,6 +1,6 @@
 # Feature 2: View Tasks by priority
 
-clear
+tput clear
 
 source common.sh
 

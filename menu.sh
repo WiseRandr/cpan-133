@@ -13,7 +13,7 @@ source deleteTask.sh  # delete_task
 
 # Display the interactive menu
 function display_menu() {
-  clear
+  tput clear
   STARTING_LINE=10
   
   move_down 0; echo "======================================================================="
@@ -37,17 +37,20 @@ function display_menu() {
 while(true)
 do
   if [ "$FIRST_LOGIN" -eq 0 ]; then
-    clear
+    tput clear
     STARTING_LINE=10
     display_menu
     FIRST_LOGIN=1
+  else
+    ./feature-1.sh                                # after an action, always show the list
+    STARTING_LINE=$(( $(wc -l < todo.txt) + 2 ))  # put the prompt right under the list
   fi
 
   move_down 2 6; read -p "Enter option: " option
 
   case "$option" in
-    1) clear; create_task ;;
-    2) ./feature-1.sh ;;
+    1) tput clear; create_task ;;
+    2) ;;  # the list is shown at the top of the loop
     3) ./feature-2.sh; FIRST_LOGIN=0 ;;
     4) ./feature-1.sh; echo; edit_task ;;     # show the list first so the IDs are visible
     5) ./feature-1.sh; echo; delete_task ;;
@@ -58,4 +61,4 @@ do
   esac
 done
 
-clear
+tput clear
